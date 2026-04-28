@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automated Message Response System</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 250px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#responseBox {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Message Form</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="text" id="domain" placeholder="Enter domain name">
+    <input type="text" id="page" placeholder="Enter page name">
+
+    <button onclick="generateResponse()">Send Message</button>
+
+    <div id="responseBox"></div>
+</div>
+
+<script>
+function generateResponse() {
+    let name = document.getElementById("name").value;
+    let domain = document.getElementById("domain").value;
+    let page = document.getElementById("page").value;
+
+    if(name === "" || domain === "" || page === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let response = `
+        Hello ${name}! <br>
+        Your message has been received. <br>
+        Domain: ${domain} <br>
+        Page: ${page}
+    `;
+
+    document.getElementById("responseBox").innerHTML = response;
+}
+</script>
+
+</body>
+</html>
